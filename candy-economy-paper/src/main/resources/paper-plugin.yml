@@ -1,0 +1,17 @@
+name: CandyEconomy
+main: net.deechael.candyeconomy.plugin.CandyEconomyPaperPlugin
+version: "1.0.0"
+api-version: "1.21"
+bootstrapper: net.deechael.candyeconomy.plugin.CandyEconomyPaperBootstrapper
+loader: net.deechael.candyeconomy.plugin.CandyEconomyPluginLoader
+
+dependencies:
+  server:
+    Vault:
+      load: BEFORE
+      join-classpath: true
+      required: false
+    ServiceIO:
+      load: BEFORE
+      join-classpath: true
+      required: false
