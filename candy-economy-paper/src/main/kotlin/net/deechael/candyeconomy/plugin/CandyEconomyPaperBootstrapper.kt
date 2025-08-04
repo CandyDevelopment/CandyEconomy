@@ -11,7 +11,12 @@ import org.bukkit.plugin.java.JavaPlugin
 class CandyEconomyPaperBootstrapper : PluginBootstrap {
 
     override fun bootstrap(context: BootstrapContext) {
-        context.lifecycleManager.registerEventHandler(LifecycleEvents.COMMANDS) { event ->
+        try {
+            // 1.20.5+
+            context.lifecycleManager.registerEventHandler(LifecycleEvents.COMMANDS) { event ->
+            }
+        } catch (e: NoSuchFieldError) {
+            // 1.19-1.20.4
         }
     }
 

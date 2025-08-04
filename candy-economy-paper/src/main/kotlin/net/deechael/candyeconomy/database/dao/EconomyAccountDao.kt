@@ -1,14 +1,22 @@
 package net.deechael.candyeconomy.database.dao
 
-import java.util.UUID
+import java.math.BigDecimal
+import java.util.*
 
 interface EconomyAccountDao {
 
-    var uuid: UUID
+    val uuid: UUID
     var name: String
 
-    fun refresh()
-    fun flush()
-    fun delete()
+    suspend fun hasCurrency(currency: String): Boolean
+    suspend fun hasEnoughCurrency(currency: String, value: BigDecimal): Boolean
+    suspend fun getCurrency(currency: String): BigDecimal
+    suspend fun setCurrency(currency: String, value: BigDecimal)
+    suspend fun addCurrency(currency: String, value: BigDecimal)
+    suspend fun removeCurrency(currency: String, value: BigDecimal)
+
+    fun refreshEconomy()
+    fun flushEconomy()
+    fun deleteAccount()
 
 }

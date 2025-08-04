@@ -3,18 +3,14 @@
 package net.deechael.candyeconomy.localization
 
 import kotlinx.serialization.ExperimentalSerializationApi
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.decodeFromStream
-import kotlinx.serialization.json.encodeToStream
-import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.*
 import net.deechael.candyeconomy.dsl.jsonObject
 import net.deechael.candyeconomy.extension.toStringTag
-import net.deechael.candyeconomy.plugin.CandyEconomyPaperPlugin
+import net.deechael.candyeconomy.plugin.CandyEconomyPlugin
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
-import java.util.Locale
+import java.util.*
 
 object CandyEconomyLocalizationManager {
 
@@ -41,13 +37,13 @@ object CandyEconomyLocalizationManager {
     fun reload() {
         this.loadedLocalizationContents.clear()
         for (builtinSupported in this.builtinSupportedLocalizations) {
-            CandyEconomyPaperPlugin.saveResource("locale/$builtinSupported.json", false)
+            CandyEconomyPlugin.plugin.saveResource("locale/$builtinSupported.json", false)
         }
-        val localeFiles = File(CandyEconomyPaperPlugin.dataFolder, "locale").listFiles()
+        val localeFiles = File(CandyEconomyPlugin.dataFolder, "locale").listFiles()
         if (localeFiles == null || localeFiles.isEmpty())
             return
         for (file in localeFiles) {
-            val builtinResource = CandyEconomyPaperPlugin.getResource("locale/${file.name}")
+            val builtinResource = CandyEconomyPlugin.plugin.getResource("locale/${file.name}")
             val defaultContents = if (builtinResource != null)
                 this.json.decodeFromStream(JsonObject.serializer(), builtinResource)
             else
@@ -72,7 +68,7 @@ object CandyEconomyLocalizationManager {
             this.loadedLocalizationContents[file.nameWithoutExtension] = securedContents
         }
         this.fallbackContents = this.loadedLocalizationContents[
-            CandyEconomyPaperPlugin.configuration.fallbackLocale
+            CandyEconomyPlugin.configuration.fallbackLocale
         ] ?: this.defaultLocalizationContents
     }
 
@@ -81,7 +77,9 @@ object CandyEconomyLocalizationManager {
                 this.fallbackContents.containsKey(key)
     }
 
-    fun localize(locale: Locale, key: String, default: String? = null): String {
+    fun localize(locale: Locale?, key: String, default: String? = null): String {
+        if (locale == null)
+            return this.fallbackContents[key]?.jsonPrimitive?.content ?: default ?: key
         if (!has(locale, key))
             return default ?: key
         return (this.loadedLocalizationContents[locale.toStringTag()]?.get(key) ?: this.fallbackContents[key])

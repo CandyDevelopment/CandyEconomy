@@ -6,21 +6,21 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
 class JsonObjectBuilder {
-    
+
     internal val content: MutableMap<String, JsonElement> = mutableMapOf()
-    
+
     infix fun String.eq(value: JsonElement) {
         content[this] = value
     }
-    
+
     infix fun String.eq(value: String) {
         content[this] = JsonPrimitive(value)
     }
-    
+
     infix fun String.eq(value: Boolean) {
         content[this] = JsonPrimitive(value)
     }
-    
+
     infix fun String.eq(value: Number) {
         content[this] = JsonPrimitive(value)
     }
@@ -30,9 +30,9 @@ class JsonObjectBuilder {
             value.toList()
         )
     }
-    
+
     fun build(): JsonObject = JsonObject(content)
-    
+
 }
 
 fun jsonObject(builder: JsonObjectBuilder.() -> Unit): JsonObject {

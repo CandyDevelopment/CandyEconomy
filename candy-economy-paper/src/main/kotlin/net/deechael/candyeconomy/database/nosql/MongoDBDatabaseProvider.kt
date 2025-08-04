@@ -1,12 +1,12 @@
 package net.deechael.candyeconomy.database.nosql
 
 import com.mongodb.kotlin.client.coroutine.MongoClient
-import net.deechael.candyeconomy.plugin.CandyEconomyPaperPlugin
+import net.deechael.candyeconomy.plugin.CandyEconomyPlugin
 
 object MongoDBDatabaseProvider {
 
     fun connect() {
-        val connectionInfo = CandyEconomyPaperPlugin.configuration.mongodbConnectionInfo
+        val connectionInfo = CandyEconomyPlugin.configuration.mongodbConnectionInfo
         val connectString = connectionInfo.url
             .replace("%username%", connectionInfo.username)
             .replace("%password%", connectionInfo.password)
@@ -14,7 +14,7 @@ object MongoDBDatabaseProvider {
             .replace("%port%", connectionInfo.port.toString())
 
         val client = MongoClient.Factory.create(connectString)
-        val database = client.getDatabase(connectionInfo.database)
+        client.getDatabase(connectionInfo.database)
     }
 
 }

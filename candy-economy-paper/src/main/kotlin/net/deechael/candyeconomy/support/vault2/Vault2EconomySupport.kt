@@ -1,6 +1,6 @@
 package net.deechael.candyeconomy.support.vault2
 
-import net.deechael.candyeconomy.plugin.CandyEconomyPaperPlugin
+import net.deechael.candyeconomy.plugin.CandyEconomyPlugin
 import net.deechael.candyeconomy.support.candy.CandyEconomySupport
 import net.milkbowl.vault2.economy.AccountPermission
 import net.milkbowl.vault2.economy.Economy
@@ -8,13 +8,13 @@ import net.milkbowl.vault2.economy.EconomyResponse
 import org.bukkit.Bukkit
 import org.bukkit.plugin.ServicePriority
 import java.math.BigDecimal
-import java.util.Optional
-import java.util.UUID
+import java.util.*
 
 object Vault2EconomySupport : Economy {
 
     fun inject() {
-        Bukkit.getServicesManager().register(Economy::class.java, this, CandyEconomyPaperPlugin, ServicePriority.Highest)
+        Bukkit.getServicesManager()
+            .register(Economy::class.java, this, CandyEconomyPlugin.plugin, ServicePriority.Highest)
     }
 
     override fun isEnabled(): Boolean {
@@ -34,21 +34,21 @@ object Vault2EconomySupport : Economy {
     }
 
     override fun fractionalDigits(pluginName: String): Int {
-        TODO("Not yet implemented")
+        return CandyEconomySupport.fractionalDigits()
     }
 
     @Deprecated("Deprecated in Java")
     override fun format(amount: BigDecimal): String {
-        TODO("Not yet implemented")
+        return CandyEconomySupport.formatDefault(amount)
     }
 
     override fun format(pluginName: String, amount: BigDecimal): String {
-        TODO("Not yet implemented")
+        return CandyEconomySupport.formatDefault(amount)
     }
 
     @Deprecated("Deprecated in Java")
     override fun format(amount: BigDecimal, currency: String): String {
-        TODO("Not yet implemented")
+        return CandyEconomySupport.formatCurrency(currency, amount)
     }
 
     override fun format(
@@ -56,27 +56,34 @@ object Vault2EconomySupport : Economy {
         amount: BigDecimal,
         currency: String
     ): String {
-        TODO("Not yet implemented")
+        return CandyEconomySupport.formatCurrency(currency, amount)
     }
 
     override fun hasCurrency(currency: String): Boolean {
-        TODO("Not yet implemented")
+        return CandyEconomySupport.hasCurrency(currency)
     }
 
     override fun getDefaultCurrency(pluginName: String): String {
-        TODO("Not yet implemented")
+        return CandyEconomySupport.getDefaultCurrencyId()
     }
 
     override fun defaultCurrencyNamePlural(pluginName: String): String {
-        TODO("Not yet implemented")
+        return CandyEconomySupport.getDefaultCurrencyNamePlural(null)
     }
 
     override fun defaultCurrencyNameSingular(pluginName: String): String {
-        TODO("Not yet implemented")
+        return CandyEconomySupport.getDefaultCurrencyNameSingular(null)
     }
 
-    override fun currencies(): Collection<String?> {
-        TODO("Not yet implemented")
+    override fun currencies(): Collection<String> {
+        return CandyEconomyPlugin.configuration
+            .extraCurrency
+            .map { it.id }
+            .toMutableList()
+            .apply {
+                this.add(CandyEconomyPlugin.configuration.defaultCurrencyId)
+            }
+            .toList()
     }
 
     @Deprecated("Deprecated in Java")
@@ -106,7 +113,7 @@ object Vault2EconomySupport : Economy {
         TODO("Not yet implemented")
     }
 
-    override fun getUUIDNameMap(): Map<UUID?, String?> {
+    override fun getUUIDNameMap(): Map<UUID, String> {
         TODO("Not yet implemented")
     }
 
@@ -119,7 +126,7 @@ object Vault2EconomySupport : Economy {
     }
 
     override fun hasAccount(accountID: UUID, worldName: String): Boolean {
-        TODO("Not yet implemented")
+        return this.hasAccount(accountID)
     }
 
     override fun renameAccount(accountID: UUID, name: String): Boolean {

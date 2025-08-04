@@ -1,18 +1,21 @@
+@file:Suppress("DEPRECATION")
+
 package net.deechael.candyeconomy.support.vault
 
-import net.deechael.candyeconomy.plugin.CandyEconomyPaperPlugin
+import net.deechael.candyeconomy.plugin.CandyEconomyPlugin
 import net.deechael.candyeconomy.support.candy.CandyEconomySupport
+import net.milkbowl.vault.economy.AbstractEconomy
 import net.milkbowl.vault.economy.Economy
 import net.milkbowl.vault.economy.EconomyResponse
 import org.bukkit.Bukkit
-import org.bukkit.OfflinePlayer
 import org.bukkit.plugin.ServicePriority
 
 @Deprecated("Use Vault2EconomySupport instead")
-object VaultEconomySupport : Economy {
+object VaultEconomySupport : AbstractEconomy() {
 
     fun inject() {
-        Bukkit.getServicesManager().register(Economy::class.java, this, CandyEconomyPaperPlugin, ServicePriority.Highest)
+        Bukkit.getServicesManager()
+            .register(Economy::class.java, this, CandyEconomyPlugin.plugin, ServicePriority.Highest)
     }
 
     override fun isEnabled(): Boolean {
@@ -28,7 +31,7 @@ object VaultEconomySupport : Economy {
     }
 
     override fun fractionalDigits(): Int {
-        TODO("Not yet implemented")
+        return CandyEconomySupport.fractionalDigits()
     }
 
     override fun format(amount: Double): String? {
@@ -43,65 +46,30 @@ object VaultEconomySupport : Economy {
         TODO("Not yet implemented")
     }
 
-    @Deprecated("Deprecated in Java")
     override fun hasAccount(playerName: String?): Boolean {
         TODO("Not yet implemented")
     }
 
-    override fun hasAccount(player: OfflinePlayer?): Boolean {
-        TODO("Not yet implemented")
-    }
-
-    @Deprecated("Deprecated in Java")
     override fun hasAccount(playerName: String?, worldName: String?): Boolean {
         TODO("Not yet implemented")
     }
 
-    override fun hasAccount(player: OfflinePlayer?, worldName: String?): Boolean {
-        TODO("Not yet implemented")
-    }
-
-    @Deprecated("Deprecated in Java")
     override fun getBalance(playerName: String?): Double {
         TODO("Not yet implemented")
     }
 
-    override fun getBalance(player: OfflinePlayer?): Double {
-        TODO("Not yet implemented")
-    }
-
-    @Deprecated("Deprecated in Java")
     override fun getBalance(playerName: String?, world: String?): Double {
         TODO("Not yet implemented")
     }
 
-    override fun getBalance(player: OfflinePlayer?, world: String?): Double {
-        TODO("Not yet implemented")
-    }
-
-    @Deprecated("Deprecated in Java")
     override fun has(playerName: String?, amount: Double): Boolean {
         TODO("Not yet implemented")
     }
 
-    override fun has(player: OfflinePlayer?, amount: Double): Boolean {
-        TODO("Not yet implemented")
-    }
-
-    @Deprecated("Deprecated in Java")
     override fun has(playerName: String?, worldName: String?, amount: Double): Boolean {
         TODO("Not yet implemented")
     }
 
-    override fun has(
-        player: OfflinePlayer?,
-        worldName: String?,
-        amount: Double
-    ): Boolean {
-        TODO("Not yet implemented")
-    }
-
-    @Deprecated("Deprecated in Java")
     override fun withdrawPlayer(
         playerName: String?,
         amount: Double
@@ -110,46 +78,6 @@ object VaultEconomySupport : Economy {
     }
 
     override fun withdrawPlayer(
-        player: OfflinePlayer?,
-        amount: Double
-    ): EconomyResponse? {
-        TODO("Not yet implemented")
-    }
-
-    @Deprecated("Deprecated in Java")
-    override fun withdrawPlayer(
-        playerName: String?,
-        worldName: String?,
-        amount: Double
-    ): EconomyResponse? {
-        TODO("Not yet implemented")
-    }
-
-    override fun withdrawPlayer(
-        player: OfflinePlayer?,
-        worldName: String?,
-        amount: Double
-    ): EconomyResponse? {
-        TODO("Not yet implemented")
-    }
-
-    @Deprecated("Deprecated in Java")
-    override fun depositPlayer(
-        playerName: String?,
-        amount: Double
-    ): EconomyResponse? {
-        TODO("Not yet implemented")
-    }
-
-    override fun depositPlayer(
-        player: OfflinePlayer?,
-        amount: Double
-    ): EconomyResponse? {
-        TODO("Not yet implemented")
-    }
-
-    @Deprecated("Deprecated in Java")
-    override fun depositPlayer(
         playerName: String?,
         worldName: String?,
         amount: Double
@@ -158,22 +86,21 @@ object VaultEconomySupport : Economy {
     }
 
     override fun depositPlayer(
-        player: OfflinePlayer?,
+        playerName: String?,
+        amount: Double
+    ): EconomyResponse? {
+        TODO("Not yet implemented")
+    }
+
+    override fun depositPlayer(
+        playerName: String?,
         worldName: String?,
         amount: Double
     ): EconomyResponse? {
         TODO("Not yet implemented")
     }
 
-    @Deprecated("Deprecated in Java")
     override fun createBank(name: String?, player: String?): EconomyResponse? {
-        TODO("Not yet implemented")
-    }
-
-    override fun createBank(
-        name: String?,
-        player: OfflinePlayer?
-    ): EconomyResponse? {
         TODO("Not yet implemented")
     }
 
@@ -200,23 +127,7 @@ object VaultEconomySupport : Economy {
         TODO("Not yet implemented")
     }
 
-    @Deprecated("Deprecated in Java")
     override fun isBankOwner(
-        name: String?,
-        playerName: String?
-    ): EconomyResponse? {
-        TODO("Not yet implemented")
-    }
-
-    override fun isBankOwner(
-        name: String?,
-        player: OfflinePlayer?
-    ): EconomyResponse? {
-        TODO("Not yet implemented")
-    }
-
-    @Deprecated("Deprecated in Java")
-    override fun isBankMember(
         name: String?,
         playerName: String?
     ): EconomyResponse? {
@@ -225,7 +136,7 @@ object VaultEconomySupport : Economy {
 
     override fun isBankMember(
         name: String?,
-        player: OfflinePlayer?
+        playerName: String?
     ): EconomyResponse? {
         TODO("Not yet implemented")
     }
@@ -234,21 +145,12 @@ object VaultEconomySupport : Economy {
         TODO("Not yet implemented")
     }
 
-    @Deprecated("Deprecated in Java")
     override fun createPlayerAccount(playerName: String?): Boolean {
         TODO("Not yet implemented")
     }
 
-    override fun createPlayerAccount(player: OfflinePlayer?): Boolean {
-        TODO("Not yet implemented")
-    }
-
-    @Deprecated("Deprecated in Java")
     override fun createPlayerAccount(playerName: String?, worldName: String?): Boolean {
         TODO("Not yet implemented")
     }
 
-    override fun createPlayerAccount(player: OfflinePlayer?, worldName: String?): Boolean {
-        TODO("Not yet implemented")
-    }
 }

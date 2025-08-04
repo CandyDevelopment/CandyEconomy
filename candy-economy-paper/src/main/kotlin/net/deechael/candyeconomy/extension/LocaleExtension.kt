@@ -1,6 +1,6 @@
 package net.deechael.candyeconomy.extension
 
-import java.util.Locale
+import java.util.*
 
 fun Locale.toStringTag(): String {
     return buildString {

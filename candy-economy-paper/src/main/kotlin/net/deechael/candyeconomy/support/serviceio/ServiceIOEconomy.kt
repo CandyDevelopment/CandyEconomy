@@ -1,7 +1,7 @@
 package net.deechael.candyeconomy.support.serviceio
 
 import kotlinx.coroutines.future.asCompletableFuture
-import net.deechael.candyeconomy.plugin.CandyEconomyPaperPlugin
+import net.deechael.candyeconomy.plugin.CandyEconomyPlugin
 import net.deechael.candyeconomy.support.candy.CandyEconomySupport
 import net.thenextlvl.service.api.economy.Account
 import net.thenextlvl.service.api.economy.EconomyController
@@ -10,15 +10,14 @@ import org.bukkit.World
 import org.bukkit.plugin.Plugin
 import org.bukkit.plugin.ServicePriority
 import org.jetbrains.annotations.Unmodifiable
-import java.util.Locale
-import java.util.Optional
-import java.util.UUID
+import java.util.*
 import java.util.concurrent.CompletableFuture
 
 object ServiceIOEconomy : EconomyController {
 
     fun inject() {
-        Bukkit.getServicesManager().register(EconomyController::class.java, this, CandyEconomyPaperPlugin, ServicePriority.Highest)
+        Bukkit.getServicesManager()
+            .register(EconomyController::class.java, this, CandyEconomyPlugin.plugin, ServicePriority.Highest)
     }
 
     override fun format(p0: Number): String {
@@ -61,7 +60,7 @@ object ServiceIOEconomy : EconomyController {
     }
 
     override fun createAccount(p0: UUID): CompletableFuture<Account> {
-        return CandyEconomyPaperPlugin.runAsyncTask {
+        return CandyEconomyPlugin.runAsyncTask {
             ServiceIOAccount()
         }.asCompletableFuture()
     }
