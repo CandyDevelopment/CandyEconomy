@@ -9,3 +9,9 @@ val Dispatchers.BukkitMain: CoroutineDispatcher
 
 val Dispatchers.BukkitAsync: CoroutineDispatcher
     get() = BukkitAsyncScheduler
+
+val Dispatchers.Async: CoroutineDispatcher
+    get() = AsyncScheduler
+
+val Dispatchers.GlobalRegion: CoroutineDispatcher
+    get() = GlobalRegionScheduler
