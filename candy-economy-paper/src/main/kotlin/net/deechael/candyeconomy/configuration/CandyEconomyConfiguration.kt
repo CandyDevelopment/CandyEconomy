@@ -4,11 +4,12 @@ import com.zaxxer.hikari.HikariConfig
 import com.zaxxer.hikari.HikariDataSource
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlin.String
 
 @Serializable
 data class CandyEconomyConfiguration(
     val fallbackLocale: String = "en_us",
+    val currencyFormat: String = "<value:'#.00'> <currency_name>",
+    val defaultCurrencyId: String = "coin",
     val defaultCurrencyNamePlural: String = "currency.default.name.plural",
     val defaultCurrencyNameSingular: String = "currency.default.name.singular",
     val defaultCurrencyIcon: String = "💴",
@@ -16,6 +17,7 @@ data class CandyEconomyConfiguration(
     val extraCurrency: List<ExtraCurrency> = listOf(
         ExtraCurrency(
             enable = false,
+            id = "dollar",
             namePlural = "dollars",
             nameSingular = "dollar",
             icon = "$"
@@ -39,6 +41,7 @@ data class Features(
 @Serializable
 data class ExtraCurrency(
     val enable: Boolean,
+    val id: String,
     val namePlural: String,
     val nameSingular: String,
     val icon: String
@@ -49,10 +52,13 @@ enum class CacheStrategy {
 
     @SerialName("none")
     None,
+
     @SerialName("memory")
     Memory,
+
     @SerialName("redis")
     Redis,
+
     @SerialName("mixed")
     Mixed;
 
@@ -63,10 +69,13 @@ enum class BroadcastStrategy {
 
     @SerialName("none")
     None,
+
     @SerialName("plugin")
     Plugin,
+
     @SerialName("rocketmq")
     RocketMQ,
+
     @SerialName("kafka")
     Kafka;
 
@@ -77,12 +86,16 @@ enum class StorageStrategy {
 
     @SerialName("local")
     Local,
+
     @SerialName("mysql")
     MySQL,
+
     @SerialName("mariadb")
     MariaDB,
+
     @SerialName("postgresql")
     PostgreSQL,
+
     @SerialName("mongodb")
     MongoDB;
 

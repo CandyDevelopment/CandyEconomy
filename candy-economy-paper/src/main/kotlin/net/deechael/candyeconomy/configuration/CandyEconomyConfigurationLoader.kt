@@ -1,23 +1,25 @@
 package net.deechael.candyeconomy.configuration
 
 import kotlinx.serialization.encodeToString
+import net.deechael.candyeconomy.plugin.CandyEconomyPlugin
 import net.peanuuutz.tomlkt.Toml
 import net.peanuuutz.tomlkt.decodeFromString
 import java.io.File
 
-class CandyEconomyConfigurationLoader(baseDirectory: File) {
+object CandyEconomyConfigurationLoader {
 
     private val toml: Toml = Toml {
         ignoreUnknownKeys = true
     }
 
-    private val configurationFile = File(baseDirectory, "config.toml")
+    private val configurationFile
+        get() = File(CandyEconomyPlugin.dataFolder, "config.toml")
 
     private var configuration: CandyEconomyConfiguration? = null
 
-    init {
-        if (!baseDirectory.isDirectory()) {
-            baseDirectory.mkdirs()
+    fun reload(): CandyEconomyConfiguration {
+        if (!CandyEconomyPlugin.dataFolder.isDirectory) {
+            CandyEconomyPlugin.dataFolder.mkdirs()
         }
         if (!this.configurationFile.isFile) {
             with(this.configurationFile.bufferedWriter(Charsets.UTF_8)) {
@@ -25,9 +27,6 @@ class CandyEconomyConfigurationLoader(baseDirectory: File) {
                 this.close()
             }
         }
-    }
-
-    fun reload(): CandyEconomyConfiguration {
         val configuration = with(this.configurationFile.bufferedReader(Charsets.UTF_8)) {
             toml.decodeFromString<CandyEconomyConfiguration>(this.readText())
         }
